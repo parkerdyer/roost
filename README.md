@@ -1,6 +1,8 @@
 # Roost
 
-A blog API built with NestJS, GraphQL (Apollo), Prisma, and SQLite.
+A blog platform: a NestJS/GraphQL/Prisma API (`backend/`) and a React/TypeScript
+frontend (`frontend/`) for drafting posts, wired together as an npm workspaces
+monorepo.
 
 ## Tech Stack
 
@@ -9,6 +11,7 @@ A blog API built with NestJS, GraphQL (Apollo), Prisma, and SQLite.
 - **Prisma** — ORM
 - **SQLite** — database (via libSQL adapter)
 - **JWT** — authentication
+- **React + TypeScript (Vite)** — frontend for drafting posts
 
 ## Getting Started
 
@@ -18,6 +21,8 @@ A blog API built with NestJS, GraphQL (Apollo), Prisma, and SQLite.
 
 ### Install
 
+Run once from the repo root — this installs dependencies for both workspaces:
+
 ```bash
 npm install
 ```
@@ -25,14 +30,14 @@ npm install
 ### Set up the database
 
 ```bash
-npx prisma generate
-npx prisma migrate dev
+npm exec --workspace=backend -- prisma generate
+npm exec --workspace=backend -- prisma migrate dev
 ```
 
 ### Seed sample data
 
 ```bash
-npx prisma db seed
+npm exec --workspace=backend -- prisma db seed
 ```
 
 This creates two users (Alice and Bob, both with password `password123`), three posts, and two comments.
@@ -40,12 +45,15 @@ This creates two users (Alice and Bob, both with password `password123`), three 
 ### Run
 
 ```bash
-# development (watch mode)
-npm run start:dev
+# backend (development, watch mode)
+npm run dev:backend
 
-# production
-npm run build
-npm run start:prod
+# backend (production)
+npm run build:backend
+npm run start:prod --workspace=backend
+
+# frontend (development)
+npm run dev:frontend
 ```
 
 Open http://localhost:3000/graphql to access Apollo Sandbox.
@@ -55,7 +63,7 @@ Open http://localhost:3000/graphql to access Apollo Sandbox.
 ### Queries
 
 | Query | Auth | Description |
-|-------|------|-------------|
+| ------- | ------ | ------------- |
 | `posts` | No | List all published posts |
 | `post(id)` | No | Get a single post by ID |
 | `myPosts` | Yes | List the current user's posts |
@@ -66,7 +74,7 @@ Open http://localhost:3000/graphql to access Apollo Sandbox.
 ### Mutations
 
 | Mutation | Auth | Description |
-|----------|------|-------------|
+| ---------- | ------ | ------------- |
 | `signup(input)` | No | Create account, returns JWT |
 | `login(input)` | No | Log in, returns JWT |
 | `createPost(input)` | Yes | Create a new post (draft) |
@@ -80,7 +88,7 @@ Open http://localhost:3000/graphql to access Apollo Sandbox.
 
 Protected mutations require a JWT in the `Authorization` header:
 
-```
+```json
 Authorization: Bearer <token>
 ```
 
@@ -89,6 +97,7 @@ Get a token via the `signup` or `login` mutation.
 ## Example Queries
 
 **Fetch published posts:**
+
 ```graphql
 {
   posts {
@@ -101,6 +110,7 @@ Get a token via the `signup` or `login` mutation.
 ```
 
 **Log in:**
+
 ```graphql
 mutation {
   login(input: { email: "alice@roost.dev", password: "password123" }) {
@@ -111,6 +121,7 @@ mutation {
 ```
 
 **Create a post (with JWT):**
+
 ```graphql
 mutation {
   createPost(input: { title: "My First Post", content: "Hello world!" }) {
@@ -123,16 +134,19 @@ mutation {
 
 ## Project Structure
 
-```
-src/
-  auth/         — JWT authentication (signup, login, guards)
-  users/        — User queries and service
-  posts/        — Post CRUD with slug generation
-  comments/     — Comment queries and mutations
-  prisma/       — PrismaService (global)
-prisma/
-  schema.prisma — Data models (User, Post, Comment)
-  seed.ts       — Sample data
+```json
+backend/
+  src/
+    auth/         — JWT authentication (signup, login, guards)
+    users/        — User queries and service
+    posts/        — Post CRUD with slug generation
+    comments/     — Comment queries and mutations
+    prisma/       — PrismaService (global)
+  prisma/
+    schema.prisma — Data models (User, Post, Comment)
+    seed.ts       — Sample data
+frontend/
+  src/            — React/TypeScript app for drafting posts (Vite scaffold so far)
 ```
 
 ## License

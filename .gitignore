@@ -1,8 +1,8 @@
-node_modules
-dist/
-dev.db
+node_modules/
+**/dist/
+**/dev.db
 
 # Keep environment variables out of version control
-.env
+**/.env
 
-/generated/prisma
+**/generated/prisma
