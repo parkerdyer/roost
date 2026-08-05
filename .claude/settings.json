@@ -1,0 +1,21 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r '.tool_input.file_path' | { read -r f; case \"$f\" in */backend/*.ts) ./node_modules/.bin/eslint --config backend/eslint.config.mjs --fix \"$f\" ;; */frontend/*.ts|*/frontend/*.tsx) ./node_modules/.bin/oxlint --config frontend/.oxlintrc.json --fix \"$f\" ;; esac; } 2>/dev/null || true",
+            "statusMessage": "Linting saved file..."
+          },
+          {
+            "type": "command",
+            "command": "jq -r '.tool_input.file_path' | { read -r f; case \"$f\" in */prisma/schema.prisma) ./node_modules/.bin/prisma generate --config backend/prisma.config.ts ;; esac; } 2>/dev/null || true",
+            "statusMessage": "Regenerating Prisma client..."
+          }
+        ]
+      }
+    ]
+  }
+}
