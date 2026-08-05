@@ -33,7 +33,7 @@ model Post {
 model Comment {
   id        Int      @id @default(autoincrement())
   body      String
-  post      Post     @relation(fields: [postId], references: [id])
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
   postId    Int
   author    User     @relation(fields: [authorId], references: [id])
   authorId  Int
