@@ -1,0 +1,30 @@
+.post-editor {
+  max-width: 480px;
+}
+
+.post-editor form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.post-editor button[type='submit'],
+.post-editor .editor-actions button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.editor-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.editor-actions button[type='button'] {
+  background: none;
+  color: var(--text);
+  border: 1px solid var(--border);
+}

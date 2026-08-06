@@ -45,14 +45,17 @@ This creates two users (Alice and Bob, both with password `password123`), three 
 ### Run
 
 ```bash
-# backend (development, watch mode)
+# backend + frontend together (development)
+npm run dev
+
+# backend only (development, watch mode)
 npm run dev:backend
 
 # backend (production)
 npm run build:backend
 npm run start:prod --workspace=backend
 
-# frontend (development)
+# frontend only (development)
 npm run dev:frontend
 ```
 
